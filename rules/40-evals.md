@@ -13,4 +13,7 @@ answer, a retrieval step, a ranking.
 - When a bug is found in production, add a case that reproduces it first.
 - Report numbers only from a real eval run (`evals/reports/`), never estimated.
 
+A fully skipped suite is reported as `SKIP`, not `PASS`: a green CI with skipped evals is not
+evidence of quality, and PRs must say so.
+
 Runner: `scripts/run-evals.mjs`. Example suite: `evals/examples/`.

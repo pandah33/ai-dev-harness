@@ -121,7 +121,7 @@ export function toMarkdown(r) {
     `# Eval report — ${r.name}`,
     "",
     `- Run: ${new Date().toISOString()}`,
-    `- Result: **${r.ok ? "PASS" : "FAIL"}** — ${r.passed}/${r.graded} graded cases passed (${pct}), threshold ${Math.round(r.threshold * 100)}%`,
+    `- Result: **${r.graded === 0 ? "SKIPPED (no evidence)" : r.ok ? "PASS" : "FAIL"}** — ${r.passed}/${r.graded} graded cases passed (${pct}), threshold ${Math.round(r.threshold * 100)}%`,
     `- Skipped: ${r.skipped}`,
     "",
     "| Case | Check | Status | Note |",
@@ -150,7 +150,8 @@ export async function main(argv = process.argv.slice(2)) {
     const r = await runSuite(file);
     writeFileSync(path.join(reportDir, `${r.name}.md`), toMarkdown(r));
     const pct = r.rate === null ? "n/a" : `${Math.round(r.rate * 100)}%`;
-    console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}: ${r.passed}/${r.graded} (${pct}, threshold ${Math.round(r.threshold * 100)}%), ${r.skipped} skipped`);
+    const label = r.graded === 0 ? "SKIP" : r.ok ? "PASS" : "FAIL";
+    console.log(`${label}  ${r.name}: ${r.passed}/${r.graded} (${pct}, threshold ${Math.round(r.threshold * 100)}%), ${r.skipped} skipped`);
     if (!r.ok || (requireJudge && r.skipped > 0)) failed = true;
   }
   return failed ? 1 : 0;
