@@ -2,6 +2,7 @@
 id: NNN
 title: <Short title>
 status: draft   # draft | approved | building | in-review | done | dropped
+risk: normal    # normal | high (auth, permissions, payments, migrations, data deletion, secrets)
 owner: <name>
 branch: <feat/slug>
 ---

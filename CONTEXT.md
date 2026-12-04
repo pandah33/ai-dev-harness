@@ -25,6 +25,7 @@ any session that changed a decision, the state or the plan. Newest first.
 | 2026-12-04 | Reusable CI workflow called by projects (not copied) | One gate to maintain; projects only pass their commands |
 | 2026-12-04 | LLM-judge eval cases are "skipped", never "passed", without an API key | Avoid fake green results |
 | 2026-12-04 | On existing projects, CI enables only the checks that pass; each failing check becomes a spec | Green CI from day one without weakening checks (rule added to 30-git-workflow) |
+| 2026-12-04 | Model routing: default model per agent, escalation by spec `risk:` and repeated failure; fable only for high-risk code review | Spend where mistakes are costly |
 | 2026-12-04 | Guardrails as a PreToolUse hook + the same checks in CI | Hook catches early; CI is the source of truth |
 
 ## Open questions

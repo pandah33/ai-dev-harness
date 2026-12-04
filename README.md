@@ -18,6 +18,7 @@ installs it.
 | Guardrail hook | Blocks pushes to `main`, force-push, `--no-verify`, destructive `rm`, and commits that leak secrets | `hooks/guard-bash.mjs` |
 | Context hook | Loads the project's `CONTEXT.md` at the start of every session | `hooks/session-start.mjs` |
 | Public-hygiene scanner | Finds secrets, personal emails, infrastructure IDs and tracked `.env` files | `scripts/check-public.mjs` |
+| Model routing | Each agent has a default model (haiku / sonnet / opus); high-risk specs escalate the builder and code judge, up to fable | `rules/50-model-routing.md` |
 | Eval kit | Runs `*.eval.json` suites (deterministic checks + LLM-judge rubrics) with pass thresholds | `scripts/run-evals.mjs` |
 | Reusable CI | One workflow every project calls: hygiene → lint → types → tests → build → evals | `.github/workflows/project-gate.yml` |
 

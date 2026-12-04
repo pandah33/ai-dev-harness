@@ -29,3 +29,12 @@ test("a failing judge drags the suite below threshold", async () => {
   const r = await runSuite(suite, { judgeFn: fail });
   assert.equal(r.ok, false);
 });
+
+test("judge model: case overrides suite, suite overrides default", async () => {
+  const seen = [];
+  const spy = async (_o, _r, _i, model) => (seen.push(model), { status: "pass" });
+  await grade("x", { type: "judge", rubric: "r" }, "i", spy, "suite-model");
+  await grade("x", { type: "judge", rubric: "r", judgeModel: "case-model" }, "i", spy, "suite-model");
+  await grade("x", { type: "judge", rubric: "r" }, "i", spy);
+  assert.deepEqual(seen, ["suite-model", "case-model", undefined]);
+});
