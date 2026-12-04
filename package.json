@@ -1,0 +1,16 @@
+{
+  "name": "ai-dev-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable harness for AI-native, spec-driven development (Claude Code plugin).",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "validate": "node scripts/validate-plugin.mjs",
+    "check-public": "node scripts/check-public.mjs --all",
+    "evals": "node scripts/run-evals.mjs evals/examples",
+    "gate": "npm run check-public && npm run validate && npm test && npm run evals"
+  }
+}

@@ -19,7 +19,7 @@ installs it.
 | Context hook | Loads the project's `CONTEXT.md` at the start of every session | `hooks/session-start.mjs` |
 | Public-hygiene scanner | Finds secrets, personal emails, infrastructure IDs and tracked `.env` files | `scripts/check-public.mjs` |
 | Eval kit | Runs `*.eval.json` suites (deterministic checks + LLM-judge rubrics) with pass thresholds | `scripts/run-evals.mjs` |
-| Reusable CI | One workflow every project calls: hygiene → lint → types → tests → evals | `.github/workflows/project-gate.yml` |
+| Reusable CI | One workflow every project calls: hygiene → lint → types → tests → build → evals | `.github/workflows/project-gate.yml` |
 
 Everything is plain Node.js with no dependencies.
 

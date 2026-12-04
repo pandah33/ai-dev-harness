@@ -1,0 +1,8 @@
+{
+  "name": "ai-dev-harness",
+  "version": "0.1.0",
+  "description": "A reusable harness for AI-native, spec-driven development: layered context, builder and judge agents, git guardrails, public-hygiene checks and a lightweight eval kit.",
+  "author": { "name": "Yann Bienia" },
+  "license": "MIT",
+  "keywords": ["harness", "spec-driven", "agents", "evals", "guardrails"]
+}

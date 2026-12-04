@@ -1,0 +1,63 @@
+name: Project gate (reusable)
+
+# Called by projects that use the harness. Runs the same gate everywhere:
+# public hygiene → install → lint → type-check → tests → build → evals.
+
+on:
+  workflow_call:
+    inputs:
+      node-version: { type: string, default: "22" }
+      install: { type: string, default: "npm ci" }
+      lint: { type: string, default: "" }
+      typecheck: { type: string, default: "" }
+      test: { type: string, default: "" }
+      build: { type: string, default: "" }
+      evals: { type: string, default: "", description: "Directory with *.eval.json suites; empty to skip" }
+      harness-repo: { type: string, default: "pandah33/ai-dev-harness" }
+      harness-ref: { type: string, default: "main" }
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.harness-repo }}
+          ref: ${{ inputs.harness-ref }}
+          path: .harness
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Public hygiene
+        run: node .harness/scripts/check-public.mjs --all
+      - name: Install
+        if: inputs.install != ''
+        run: ${{ inputs.install }}
+      - name: Lint
+        if: inputs.lint != ''
+        run: ${{ inputs.lint }}
+      - name: Type-check
+        if: inputs.typecheck != ''
+        run: ${{ inputs.typecheck }}
+      - name: Test
+        if: inputs.test != ''
+        run: ${{ inputs.test }}
+      - name: Build
+        if: inputs.build != ''
+        run: ${{ inputs.build }}
+      - name: Evals
+        if: inputs.evals != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node .harness/scripts/run-evals.mjs "${{ inputs.evals }}"
+      - name: Upload eval reports
+        if: always() && inputs.evals != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: ${{ inputs.evals }}/reports
+          if-no-files-found: ignore

@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Public hygiene
+        run: node scripts/check-public.mjs --all
+      - name: Validate plugin manifests
+        run: node scripts/validate-plugin.mjs
+      - name: Unit tests
+        run: node --test "tests/*.test.mjs"
+      - name: Example evals
+        run: node scripts/run-evals.mjs evals/examples
