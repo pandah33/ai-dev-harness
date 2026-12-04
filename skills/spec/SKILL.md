@@ -15,6 +15,8 @@ description: Turn a feature idea, bug or change request into an approved spec in
    - **Acceptance criteria**: each one testable (test, eval case, or a written manual check).
    - **Out of scope**: what we deliberately don't do.
    - **Risks / trade-offs** in plain words.
+   - **`risk:`** `high` if it touches auth, permissions, row-level security, payments,
+     migrations, data deletion or secrets; otherwise `normal`. It sets the models used.
 5. Status `draft`. Show the spec to the owner and ask only what blocks approval
    (max 3 questions, each with a recommended default).
 6. When the owner approves, set status `approved` and hand off to the `build` skill.

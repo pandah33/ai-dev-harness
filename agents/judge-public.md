@@ -1,6 +1,7 @@
 ---
 name: judge-public
 description: Reviews anything about to become public (repo, README, site copy) as a recruiter would see it — leaks, invented claims, jargon, polish.
+model: sonnet
 tools: Read, Bash, Glob, Grep
 ---
 

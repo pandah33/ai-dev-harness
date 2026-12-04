@@ -1,6 +1,7 @@
 ---
 name: judge-spec
 description: Independent reviewer that checks a diff against its spec's acceptance criteria and scope. Sees only the spec and the diff, not the builder's reasoning.
+model: sonnet
 tools: Read, Bash, Glob, Grep
 ---
 

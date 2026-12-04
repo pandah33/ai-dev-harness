@@ -1,6 +1,7 @@
 ---
 name: builder
 description: Implements one approved spec on a feature branch — code, tests and evals — then stops for review. Use after a spec in specs/ is marked approved.
+model: sonnet
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

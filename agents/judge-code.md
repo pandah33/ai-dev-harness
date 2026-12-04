@@ -1,6 +1,7 @@
 ---
 name: judge-code
 description: Independent code-quality reviewer for a diff — correctness, edge cases, readability, tests that actually test. Use before opening or merging a PR.
+model: opus
 tools: Read, Bash, Glob, Grep
 ---
 

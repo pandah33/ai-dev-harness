@@ -39,6 +39,8 @@ for (const dir of readdirSync(path.join(root, "skills"))) {
 for (const f of readdirSync(path.join(root, "agents")).filter((x) => x.endsWith(".md"))) {
   const fm = frontMatter(path.join(root, "agents", f));
   if (!fm?.name || !fm?.description) errors.push(`agents/${f}: needs front matter name + description`);
+  else if (!["haiku", "sonnet", "opus", "fable", "inherit"].includes(fm.model))
+    errors.push(`agents/${f}: model must be one of haiku, sonnet, opus, fable, inherit (rules/50-model-routing.md)`);
 }
 
 const hooks = json("hooks/hooks.json");

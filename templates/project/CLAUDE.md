@@ -21,6 +21,9 @@
 | Evals | `node <harness>/scripts/run-evals.mjs evals` |
 | Public check | `node <harness>/scripts/check-public.mjs --all` |
 
+## Models
+Model ceiling: <opus | fable> (see the harness `rules/50-model-routing.md`).
+
 ## Invariants (never break)
 - <Business rule enforced server-side, e.g. daily limits>
 - <Security rule, e.g. every table has row-level security>

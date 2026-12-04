@@ -7,6 +7,7 @@
 //   "name": "faq-bot",
 //   "adapter": "./adapter.mjs",        // default export: async (input) => string
 //   "threshold": 0.8,                   // share of graded (non-skipped) cases that must pass
+//   "judgeModel": "claude-sonnet-5-5",  // optional; default EVAL_JUDGE_MODEL or claude-haiku-5-5; a case can override
 //   "cases": [
 //     { "id": "greets", "input": "hello", "expect": { "type": "contains", "value": "hi" } },
 //     { "id": "tone", "input": "…", "expect": { "type": "judge", "rubric": "Answer is polite and under 50 words." } }
@@ -31,10 +32,10 @@ export function findSuites(dir) {
   return out.sort();
 }
 
-async function judge(output, rubric, input) {
+async function judge(output, rubric, input, model) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return { status: "skipped", reason: "no ANTHROPIC_API_KEY" };
-  const model = process.env.EVAL_JUDGE_MODEL || "claude-haiku-5-5";
+  model = model || process.env.EVAL_JUDGE_MODEL || "claude-haiku-5-5";
   const prompt =
     `You are grading an AI system's output against a rubric. Be strict.\n\n` +
     `<input>\n${input}\n</input>\n<output>\n${output}\n</output>\n<rubric>\n${rubric}\n</rubric>\n\n` +
@@ -56,7 +57,7 @@ async function judge(output, rubric, input) {
   }
 }
 
-export async function grade(output, expect, input, judgeFn = judge) {
+export async function grade(output, expect, input, judgeFn = judge, judgeModel) {
   const out = String(output ?? "");
   switch (expect.type) {
     case "equals":
@@ -68,7 +69,7 @@ export async function grade(output, expect, input, judgeFn = judge) {
     case "regex":
       return { status: new RegExp(expect.value, expect.flags ?? "i").test(out) ? "pass" : "fail" };
     case "judge":
-      return judgeFn(out, expect.rubric, typeof input === "string" ? input : JSON.stringify(input));
+      return judgeFn(out, expect.rubric, typeof input === "string" ? input : JSON.stringify(input), expect.judgeModel ?? judgeModel);
     default:
       return { status: "error", reason: `unknown expect.type "${expect.type}"` };
   }
@@ -84,7 +85,7 @@ export async function runSuite(file, { judgeFn } = {}) {
     let verdict;
     try {
       output = await adapter(c.input);
-      verdict = await grade(output, c.expect, c.input, judgeFn);
+      verdict = await grade(output, c.expect, c.input, judgeFn, suite.judgeModel);
     } catch (err) {
       verdict = { status: "error", reason: err.message };
     }
