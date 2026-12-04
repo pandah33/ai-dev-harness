@@ -27,6 +27,9 @@ Aliases below are Claude Code model aliases; each agent's default is set in its 
 
 ## Limits
 
+- A project can set a **model ceiling** in its `CLAUDE.md` (e.g. `Model ceiling: opus`). Escalation
+  stops at the ceiling: with `opus` as ceiling, `risk: high` runs `judge-code` on `opus`.
+
 - `fable` is for `risk: high` reviews or an explicit owner request, not routine work.
 - If a model is unavailable (e.g. it needs paid credits), use the next step down, say so in the
   PR's judge verdicts, and ask the owner whether to re-run on the intended model. Never buy
