@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    uses: pandah33/ai-dev-harness/.github/workflows/project-gate.yml@main
+    with:
+      install: npm ci
+      lint: npm run lint
+      typecheck: npx tsc --noEmit -p tsconfig.app.json
+      test: npm test --if-present
+      evals: ""            # e.g. "evals" once the project has eval suites
+    secrets: inherit

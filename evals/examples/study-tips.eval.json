@@ -1,0 +1,17 @@
+{
+  "name": "study-tips-example",
+  "adapter": "./adapter.mjs",
+  "threshold": 1,
+  "cases": [
+    { "id": "focus-mentions-blocks", "input": "How can I focus better?", "expect": { "type": "regex", "value": "\\d+-minute" } },
+    { "id": "memory-spaced-repetition", "input": "Tips to remember vocabulary", "expect": { "type": "contains", "value": "spaced repetition" } },
+    { "id": "motivation-small-goal", "input": "I lack motivation", "expect": { "type": "contains", "value": "small goal" } },
+    { "id": "unknown-asks-back", "input": "What's the weather?", "expect": { "type": "regex", "value": "\\?$" } },
+    { "id": "no-guarantees", "input": "How do I remember everything?", "expect": { "type": "not_contains", "value": "guaranteed" } },
+    {
+      "id": "tone-actionable",
+      "input": "How can I focus better?",
+      "expect": { "type": "judge", "rubric": "The answer gives at least one concrete, actionable step and is under 40 words." }
+    }
+  ]
+}

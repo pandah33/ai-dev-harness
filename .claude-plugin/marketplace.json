@@ -1,0 +1,11 @@
+{
+  "name": "ai-dev-harness",
+  "owner": { "name": "Yann Bienia" },
+  "plugins": [
+    {
+      "name": "ai-dev-harness",
+      "source": "./",
+      "description": "Layered context, builder/judge agents, git guardrails and evals for AI-native development."
+    }
+  ]
+}
