@@ -4,15 +4,17 @@ Living context (layer 2). Read at the start of every session; updated at the end
 any session that changed a decision, the state or the plan. Newest first.
 
 ## Now
-- **State:** v0.1.0 built — rules, 6 skills, builder + 3 judge agents, guardrail and
-  context hooks, public-hygiene scanner, eval kit, reusable CI gate. 15 unit tests pass.
-- **In progress:** first PR on the harness repo.
+- **State:** v0.1.0 built locally (rules, 6 skills, builder + 3 judges, guardrail and context
+  hooks, public-hygiene scanner, eval kit, reusable CI gate with build step). 15 unit tests pass.
+  **Not on GitHub yet**: waiting for the owner to create the empty public repo `pandah33/ai-dev-harness`.
+- **Snapo:** onboarded on branch `chore/harness-init`, draft PR pandah33/Snapo#1. Its CI stays
+  red until this repo exists (it calls the shared gate).
 - **Next:**
-  1. Apply the harness to Snapo (`harness-init`): replace the old CTO workflow,
-     simplify `CLAUDE.md`, clean the 3 public-hygiene false positives, add CI.
-  2. Use Snapo's first real feature to test the full spec → build → judges → PR loop,
-     then fix whatever the harness got wrong.
-  3. Add a coach eval suite to Snapo once the AI coach is specced.
+  1. Owner creates the repo → push `main` + `feat/harness-v0`, open the PR, get CI green.
+  2. Re-run CI on Snapo#1, mark it ready, owner merges.
+  3. Snapo spec 001 (lint) as the first full spec → builder → judges → PR loop; fix the
+     harness wherever the loop hurts.
+  4. Snapo specs 002 (types) and 003 (email-only sign-in), then the AI coach spec with evals.
 
 ## Decisions
 | Date | Decision | Why |
@@ -22,6 +24,7 @@ any session that changed a decision, the state or the plan. Newest first.
 | 2026-12-04 | Judges see only spec + diff, never builder reasoning | A builder grading its own work is not a review |
 | 2026-12-04 | Reusable CI workflow called by projects (not copied) | One gate to maintain; projects only pass their commands |
 | 2026-12-04 | LLM-judge eval cases are "skipped", never "passed", without an API key | Avoid fake green results |
+| 2026-12-04 | On existing projects, CI enables only the checks that pass; each failing check becomes a spec | Green CI from day one without weakening checks (rule added to 30-git-workflow) |
 | 2026-12-04 | Guardrails as a PreToolUse hook + the same checks in CI | Hook catches early; CI is the source of truth |
 
 ## Open questions
@@ -29,4 +32,6 @@ any session that changed a decision, the state or the plan. Newest first.
   `uses:` path and install command (the gate takes `harness-repo` as an input).
 
 ## Log
+- 2026-12-04 — Snapo onboarded (draft PR #1). Found on Snapo main: 25 lint errors, 34 type errors → specs 001–002.
+- 2026-12-04 — Added build step to the CI gate.
 - 2026-12-04 — Harness v0.1.0 created.
