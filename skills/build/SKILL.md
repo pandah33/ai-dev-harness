@@ -15,6 +15,7 @@ description: Implement an approved spec end to end — builder agent writes it, 
    - Fix it (as builder), or
    - Reject it with a one-line reason if the finding is wrong.
    Re-run only the judges that returned `FIX`. Max 2 rounds; after that, report
-   the open disagreement to the owner instead of looping.
+   the open disagreement to the owner instead of looping. A small fix applied after
+   round 2 is verified by the builder with a command and flagged as such in the PR.
 5. All judges `GO` → run the `ship` skill.
 6. Report to the owner: what was built, judge verdicts, trade-offs, open follow-ups.

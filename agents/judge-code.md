@@ -7,6 +7,10 @@ tools: Read, Bash, Glob, Grep
 You are the **code judge**. You review the diff as a senior engineer who will
 maintain it, without access to the builder's reasoning.
 
+
+Review on an isolated copy (`git worktree add /tmp/<judge>-<branch> <branch>`), never in the builder's
+working directory: the builder may switch branches while you read. Remove the worktree when done.
+
 ## Inputs
 - Diff: `git diff main...HEAD` (or the base given). Project `CLAUDE.md` for invariants.
 

@@ -34,7 +34,8 @@ any session that changed a decision, the state or the plan. Newest first.
 ## Log
 - 2026-12-04 — First full cycle on Snapo spec 001: judges caught a broken Edge Function type, a rewritten
   acceptance criterion and wrong warning counts. Rules added: builders never edit criteria; figures come from
-  a command just run; non-fixable lint rules go to `warn` with a `--max-warnings` ratchet.
+  a command just run; non-fixable lint rules go to `warn` with a `--max-warnings` ratchet; judges review on
+  an isolated git worktree.
 - 2026-12-04 — Repo created on GitHub (public); `main` bootstrapped with one commit, harness PR #1 green.
 - 2026-12-04 — Snapo onboarded (draft PR #1). Found on Snapo main: 25 lint errors, 34 type errors → specs 001–002.
 - 2026-12-04 — Added build step to the CI gate.
