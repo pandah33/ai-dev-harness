@@ -20,6 +20,7 @@ question. Lower layers never contradict higher ones.
 - Every spec has testable **acceptance criteria**. If a criterion can't be
   checked by a test, an eval or a manual step written in the spec, rewrite it.
 - The spec lists what is **out of scope**. Builders don't touch anything else.
-- When the build diverges from the spec, update the spec first.
+- Acceptance criteria and scope change only with the owner's approval. A builder that has to
+  diverge records it under "Build notes" and flags it; it never rewrites the criteria itself.
 
 Template: `templates/project/specs/000-template.md`.

@@ -26,3 +26,7 @@
 CI must be green from the first PR. When a check fails on the existing code
 (lint errors, type errors), don't enable it red and don't weaken it: enable only the
 steps that pass, and open one spec per failing check to fix it and switch it on.
+
+When a lint rule can't be fixed safely yet, set it to `warn` (never `off`), explain why in a
+comment, and cap warnings at the current count (e.g. `eslint . --max-warnings N`) so the number
+can only go down.

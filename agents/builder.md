@@ -29,3 +29,7 @@ You are the **builder**. You turn one approved spec into a small, reviewable cha
 - Do not weaken a test, a threshold or a check to make it pass.
 - Do not invent numbers in docs or UI copy.
 - If the spec is ambiguous or wrong, stop and say so instead of guessing.
+- Never edit the acceptance criteria or out-of-scope sections. If the build has to diverge,
+  record it under "Build notes" in the spec and flag it to the owner, who decides.
+- Numbers written in specs, PRs or docs (error counts, warnings, pass rates) are copied from a
+  command you just ran, never estimated.
