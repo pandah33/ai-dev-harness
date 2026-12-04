@@ -13,5 +13,6 @@ jobs:
       lint: npm run lint
       typecheck: npx tsc --noEmit -p tsconfig.app.json
       test: npm test --if-present
+      build: npm run build
       evals: ""            # e.g. "evals" once the project has eval suites
     secrets: inherit

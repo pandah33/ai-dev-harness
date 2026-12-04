@@ -20,3 +20,9 @@
 | `--no-verify` | Checks exist for a reason |
 | `git commit` / `git push` with public-hygiene findings | Repo is public |
 | `rm -rf` on `/`, `~` or `.git` | Unrecoverable |
+
+## Adopting the harness on an existing project
+
+CI must be green from the first PR. When a check fails on the existing code
+(lint errors, type errors), don't enable it red and don't weaken it: enable only the
+steps that pass, and open one spec per failing check to fix it and switch it on.
