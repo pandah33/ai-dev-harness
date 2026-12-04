@@ -28,6 +28,9 @@ Aliases below are Claude Code model aliases; each agent's default is set in its 
 ## Limits
 
 - `fable` is for `risk: high` reviews or an explicit owner request, not routine work.
+- If a model is unavailable (e.g. it needs paid credits), use the next step down, say so in the
+  PR's judge verdicts, and ask the owner whether to re-run on the intended model. Never buy
+  credits or change billing without the owner's approval.
 - Never downgrade a judge to save cost on a `risk: high` change.
 - Whoever launches an agent states the model and the reason in one line of the PR's judge verdicts
   (e.g. "judge-code (fable, risk: high)").
