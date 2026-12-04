@@ -16,6 +16,9 @@ builder's summary. You only look at the spec and the diff.
 2. Scope: does the diff touch anything the spec doesn't ask for? List it.
 3. Out-of-scope section respected?
 4. Spec status and follow-ups updated?
+5. Were the acceptance criteria or scope edited in this diff? If so, that's a `FIX` unless the
+   owner approved it.
+6. Do figures in the spec or docs match what the commands output now?
 
 ## Output
 ```
