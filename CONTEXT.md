@@ -6,11 +6,11 @@ any session that changed a decision, the state or the plan. Newest first.
 ## Now
 - **State:** v0.1.0 built locally (rules, 6 skills, builder + 3 judges, guardrail and context
   hooks, public-hygiene scanner, eval kit, reusable CI gate with build step). 15 unit tests pass.
-  **Not on GitHub yet**: waiting for the owner to create the empty public repo `pandah33/ai-dev-harness`.
-- **Snapo:** onboarded on branch `chore/harness-init`, draft PR pandah33/Snapo#1. Its CI stays
-  red until this repo exists (it calls the shared gate).
+  Public repo created; PR #1 (`feat/harness-v0`) open with green CI, waiting for the owner to merge.
+- **Snapo:** onboarded on branch `chore/harness-init`, draft PR pandah33/Snapo#1. Its CI fails
+  until harness PR #1 is merged (it calls `project-gate.yml@main`).
 - **Next:**
-  1. Owner creates the repo → push `main` + `feat/harness-v0`, open the PR, get CI green.
+  1. Owner merges harness PR #1.
   2. Re-run CI on Snapo#1, mark it ready, owner merges.
   3. Snapo spec 001 (lint) as the first full spec → builder → judges → PR loop; fix the
      harness wherever the loop hurts.
@@ -32,6 +32,7 @@ any session that changed a decision, the state or the plan. Newest first.
   `uses:` path and install command (the gate takes `harness-repo` as an input).
 
 ## Log
+- 2026-12-04 — Repo created on GitHub (public); `main` bootstrapped with one commit, harness PR #1 green.
 - 2026-12-04 — Snapo onboarded (draft PR #1). Found on Snapo main: 25 lint errors, 34 type errors → specs 001–002.
 - 2026-12-04 — Added build step to the CI gate.
 - 2026-12-04 — Harness v0.1.0 created.
