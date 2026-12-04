@@ -7,7 +7,8 @@ answer, a retrieval step, a ranking.
 - Each case has an input and an expectation: `equals`, `contains`, `regex`,
   `not_contains`, or `judge` (an LLM grades against a written rubric).
 - A suite has a **threshold** (share of cases that must pass). CI fails below it.
-- Judge cases are skipped — not passed — when no API key is available.
+- Judge cases are skipped — not passed — when no API key is available. A suite that calls a real
+  model declares `"requiresEnv": ["ANTHROPIC_API_KEY"]` so it is skipped as a whole without one.
   Skipped cases are reported separately and never count as passes.
 - When a bug is found in production, add a case that reproduces it first.
 - Report numbers only from a real eval run (`evals/reports/`), never estimated.

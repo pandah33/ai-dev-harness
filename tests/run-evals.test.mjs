@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { grade, runSuite } from "../scripts/run-evals.mjs";
 
@@ -37,4 +39,14 @@ test("judge model: case overrides suite, suite overrides default", async () => {
   await grade("x", { type: "judge", rubric: "r", judgeModel: "case-model" }, "i", spy, "suite-model");
   await grade("x", { type: "judge", rubric: "r" }, "i", spy);
   assert.deepEqual(seen, ["suite-model", "case-model", undefined]);
+});
+
+test("suites that require a missing env var are fully skipped, adapter never loaded", async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "ev-"));
+  const f = path.join(dir, "x.eval.json");
+  writeFileSync(f, JSON.stringify({ name: "x", adapter: "./does-not-exist.mjs", requiresEnv: ["HARNESS_TEST_UNSET_VAR"], cases: [{ id: "a", input: "i", expect: { type: "contains", value: "v" } }] }));
+  const r = await runSuite(f);
+  assert.equal(r.skipped, 1);
+  assert.equal(r.passed, 0);
+  assert.equal(r.rate, null);
 });

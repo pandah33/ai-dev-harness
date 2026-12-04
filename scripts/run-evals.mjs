@@ -8,6 +8,7 @@
 //   "adapter": "./adapter.mjs",        // default export: async (input) => string
 //   "threshold": 0.8,                   // share of graded (non-skipped) cases that must pass
 //   "judgeModel": "claude-sonnet-5-5",  // optional; default EVAL_JUDGE_MODEL or claude-haiku-5-5; a case can override
+//   "requiresEnv": ["ANTHROPIC_API_KEY"], // optional; if any is missing, every case is skipped (never passed)
 //   "cases": [
 //     { "id": "greets", "input": "hello", "expect": { "type": "contains", "value": "hi" } },
 //     { "id": "tone", "input": "…", "expect": { "type": "judge", "rubric": "Answer is polite and under 50 words." } }
@@ -77,6 +78,11 @@ export async function grade(output, expect, input, judgeFn = judge, judgeModel) 
 
 export async function runSuite(file, { judgeFn } = {}) {
   const suite = JSON.parse(readFileSync(file, "utf8"));
+  const missing = (suite.requiresEnv ?? []).filter((k) => !process.env[k]);
+  if (missing.length) {
+    const results = suite.cases.map((c) => ({ id: c.id, expect: c.expect.type, status: "skipped", reason: `missing ${missing.join(", ")}` }));
+    return { name: suite.name ?? path.basename(file), file, threshold: suite.threshold ?? 1, total: results.length, graded: 0, passed: 0, skipped: results.length, rate: null, ok: true, results };
+  }
   const adapterPath = path.resolve(path.dirname(file), suite.adapter);
   const { default: adapter } = await import(pathToFileURL(adapterPath).href);
   const results = [];
