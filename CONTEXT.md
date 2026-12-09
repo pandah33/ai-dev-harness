@@ -4,17 +4,14 @@ Living context (layer 2). Read at the start of every session; updated at the end
 any session that changed a decision, the state or the plan. Newest first.
 
 ## Now
-- **State:** v0.1.0 built locally (rules, 6 skills, builder + 3 judges, guardrail and context
-  hooks, public-hygiene scanner, eval kit, reusable CI gate with build step). 15 unit tests pass.
-  Public repo created; PR #1 (`feat/harness-v0`) open with green CI, waiting for the owner to merge.
-- **Snapo:** onboarded on branch `chore/harness-init`, draft PR pandah33/Snapo#1. Its CI fails
-  until harness PR #1 is merged (it calls `project-gate.yml@main`).
+- **State:** v0.1.0 + first-cycle rules + model routing + `requiresEnv` evals, stacked in PRs #1→#4
+  (#4 targets `main` and contains everything). 17 unit tests pass. Waiting for the owner to merge.
+- **Projects on the harness:** Snapo (specs 001–007), ai-fitness-coach (specs 001–004), portfolio
+  (spec 001). Their CI calls `project-gate.yml@main`, so it stays red until #4 is merged.
 - **Next:**
-  1. Owner merges harness PR #1.
-  2. Re-run CI on Snapo#1, mark it ready, owner merges.
-  3. Snapo spec 001 (lint) as the first full spec → builder → judges → PR loop; fix the
-     harness wherever the loop hurts.
-  4. Snapo specs 002 (types) and 003 (email-only sign-in), then the AI coach spec with evals.
+  1. Owner merges #4; re-run project CIs.
+  2. First real eval runs once `ANTHROPIC_API_KEY` is set; set thresholds from real numbers.
+  3. Watch for rules that keep coming back in judge reports and add them here.
 
 ## Decisions
 | Date | Decision | Why |
@@ -33,6 +30,9 @@ any session that changed a decision, the state or the plan. Newest first.
   `uses:` path and install command (the gate takes `harness-repo` as an input).
 
 ## Log
+- 2026-12-09 — Rules added from the fitness coach and portfolio cycles: public figures need a source and a
+  test; generated eval cases get a drift test; numbers/safety in model output get a runtime guard, not only
+  an eval. Every spec in three projects took 2 judge rounds; last-round fixes verified by command.
 - 2026-12-04 — First full cycle on Snapo spec 001: judges caught a broken Edge Function type, a rewritten
   acceptance criterion and wrong warning counts. Rules added: builders never edit criteria; figures come from
   a command just run; non-fixable lint rules go to `warn` with a `--max-warnings` ratchet; judges review on

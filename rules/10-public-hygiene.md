@@ -14,6 +14,9 @@ push or deploy:
   can be traced to a source (a test run, an eval report, analytics).
 - **Neutral wording.** Describe what the product does; avoid niche jargon a
   recruiter would not understand.
+- **Figures have sources.** On a public site or README, every figure is registered with
+  where it comes from (a command, a PR, a file), and a test fails on an unregistered one.
+  A figure measured on an open PR says so.
 
 ## Enforcement
 

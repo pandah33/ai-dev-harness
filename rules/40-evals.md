@@ -11,6 +11,10 @@ answer, a retrieval step, a ranking.
   model declares `"requiresEnv": ["ANTHROPIC_API_KEY"]` so it is skipped as a whole without one.
   Skipped cases are reported separately and never count as passes.
 - When a bug is found in production, add a case that reproduces it first.
+- Generated eval cases (built from the rules they test) are committed with a unit test that rebuilds
+  them in memory and compares: rules change, stale cases must fail CI, not pass quietly.
+- Model output that carries numbers or safety-relevant advice gets a runtime guard as well as an eval:
+  evals measure, guards prevent. Safety screens that need no API key run as a normal eval suite in CI.
 - Report numbers only from a real eval run (`evals/reports/`), never estimated.
 
 A fully skipped suite is reported as `SKIP`, not `PASS`: a green CI with skipped evals is not
